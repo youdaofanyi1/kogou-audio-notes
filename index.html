@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一首歌在手机上是高清，到了电脑却发糊：三处优先级决定你听到的音质</title>
+<meta name="description" content="同一首会员歌手机清晰电脑发闷，多半是请求层、解码层、输出层三处降级。按顺序排查音源档位、缓存与蓝牙编解码。">
+<style>
+  :root{--ink:#181a1c;--mute:#5a6068;--line:#e4e7eb;--accent:#1a6ee0;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f6f8;color:var(--ink);font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  header{max-width:780px;margin:0 auto;padding:26px 22px 0;font-size:14px;color:var(--mute);letter-spacing:.05em}
+  main{max-width:780px;margin:0 auto;padding:10px 22px 70px}
+  h1{font-size:30px;line-height:1.42;margin:14px 0 10px}
+  .meta{color:var(--mute);font-size:14px;margin-bottom:24px}
+  .lede{font-size:18px;color:#26292d}
+  h2{font-size:21px;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:18px;margin:24px 0 8px}
+  figure{margin:26px 0}
+  figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#eef2f7;font-weight:600;white-space:nowrap}
+  li{margin:6px 0}
+  a{color:var(--accent)}
+  footer{max-width:780px;margin:0 auto;padding:22px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><a href="/" style="color:inherit;text-decoration:none">kogou</a> · 数字音乐工具笔记</header>
+<main>
+  <article>
+    <h1>同一首歌在手机上是高清，到了电脑却发糊：三处优先级决定你听到的音质</h1>
+    <p class="meta">2026-12-29 · 音质排查</p>
+    <p class="lede">很多人有过这种体验：同一首会员歌，手机戴耳机听细节很清楚，换到电脑外放或插同一副耳机，声音明显发闷、发糊。直觉会怪电脑声卡，其实更常见的原因是三条链路里各有一个「降级开关」，只要有一条没配对，最终出来的就是被压过的版本。</p>
+
+    <figure>
+      <img src="https://kogou-audio-notes.onrender.com/help-enable-lossless-audio.jpg" alt="SQ 无损与 Hi-Res 参数对照卡片" width="1280" height="720">
+      <figcaption>SQ 无损与 Hi-Res 的参数与适用场景对照</figcaption>
+    </figure>
+
+    <h2>先理解音质是在哪一层被决定的</h2>
+    <p>一条音频从服务器到耳朵要过三关，任何一关降级，后面都补不回来：</p>
+    <table>
+      <thead><tr><th>环节</th><th>决定什么</th><th>常见的降级情况</th></tr></thead>
+      <tbody>
+        <tr><td>音源请求</td><td>客户端向服务器要哪种规格</td><td>账号没登、会员过期，只能拿到标准音质</td></tr>
+        <tr><td>客户端解码</td><td>本地解码输出的采样率与位深</td><td>音质档位选在「标准/流畅」，或开了省流模式</td></tr>
+        <tr><td>输出设备</td><td>耳机、蓝牙编解码、系统重采样</td><td>蓝牙用 SBC、Windows 独占模式没开、系统采样率被固定</td></tr>
+      </tbody>
+    </table>
+    <p>表格从上到下就是排查顺序：先确认拿到的是什么，再看解码输出，最后看设备有没有拖后腿。</p>
+
+    <h2>第一处：请求层——先确认账号和档位</h2>
+    <p>电脑端最常见的坑是「以为登录了」。检查两点：</p>
+    <ol>
+      <li>头像那里的账号是不是你自己，且会员状态正常。同一台电脑登过别人账号、或扫码登录没完成时，会静默退回试听音质。</li>
+      <li>播放页或设置里的音质选择。手机端往往默认跟着会员走，电脑端第一次安装时可能停在「标准」。把它改成「高品质」或「无损」，再播放同一首歌对比。</li>
+    </ol>
+    <p>一个快速验证法：在播放界面看有没有无损标识（SQ / Hi-Res 字样）。没有标识，就说明还没拿到高规格文件，后面的排查都不用做了。</p>
+
+    <h2>第二处：解码层——缓存里可能还是旧版本</h2>
+    <p>改完档位，有的人说「没变化」。原因是上一次播放已经把标准音质的文件缓存下来了，客户端发现缓存命中，就不会重新去拉无损版本。</p>
+    <ul>
+      <li>在设置里找到下载与缓存，清掉当前歌曲的缓存，或换一首没听过的歌测试。</li>
+      <li>如果开了「省流量模式」或者「仅 Wi-Fi 下高音质」，检查当时是不是走到了限制分支。</li>
+      <li>曾经下载过的歌，本地文件是低规格，要删掉重新下载才会按新档位拉取。</li>
+    </ul>
+
+    <h2>第三处：输出层——三样东西最容易吃掉细节</h2>
+    <h3>1. 蓝牙编解码</h3>
+    <p>蓝牙耳机连电脑，默认协商的往往是 SBC 或 AAC，与手机端不一定相同。在系统声音设置里看输出设备的编解码格式，能选 aptX、LDAC 的尽量选；只支持 SBC 的老耳机，换有线试一次就能确认是不是它的问题。</p>
+    <h3>2. 系统采样率</h3>
+    <p>Windows 的声音设备属性里有一项默认格式（例如 44100 Hz / 48000 Hz）。把它设成与歌曲一致的采样率，或者启用播放器的独占输出，可以避开系统重采样带来的模糊感。</p>
+    <h3>3. 音效叠加</h3>
+    <p>电脑端的音效增强（均衡器、响度均衡、虚拟环绕）与系统级音效如果同时开启，会叠加两次处理。想判断原始音质，先把两边都关掉听一遍，再逐个打开。</p>
+
+    <h2>一张对照清单</h2>
+    <ul>
+      <li>播放页有无损标识？没有 → 查账号与音质档位。</li>
+      <li>有标识但听着没变 → 清缓存、删旧下载、关省流量。</li>
+      <li>换有线耳机对比：清晰了 → 问题在蓝牙编解码或系统采样率。</li>
+      <li>都正常仍发闷 → 检查是否有两层音效同时开启。</li>
+    </ul>
+
+    <p>各端设置项的准确位置、不同版本菜单名称差异和参数含义，整理在这份条目里：<a href="https://sq-kogou.com/help/enable-lossless-audio">SQ 无损与 Hi-Res 的开启位置与参数说明</a>。同一套手册也覆盖了下载目录迁移、桌面歌词与蝰蛇音效的调校。</p>
+  </article>
+</main>
+<footer>© 2026 kogou · 技术笔记站点，内容为个人实测与路径整理。</footer>
+</body>
+</html>
